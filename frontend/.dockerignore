@@ -5,7 +5,6 @@ dist-ssr/
 .gitignore
 Dockerfile
 .dockerignore
-nginx.conf
 README.md
 .env
 .env.*
