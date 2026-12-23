@@ -2,6 +2,32 @@
 
 import os
 from dataclasses import dataclass
+from pathlib import Path
+
+
+def _load_dotenv() -> None:
+    candidates = [
+        Path.cwd() / ".env",
+        Path(__file__).resolve().parents[3] / ".env",
+        Path(__file__).resolve().parents[2] / ".env",
+    ]
+    for path in candidates:
+        if not path.is_file():
+            continue
+        for raw in path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            if not key or key in os.environ:
+                continue
+            value = value.strip().strip('"').strip("'")
+            os.environ[key] = value
+        break
+
+
+_load_dotenv()
 
 
 def _get_env(name: str, default: str) -> str:
@@ -28,6 +54,6 @@ def get_defaults() -> SettingsDefaults:
         automation_level=_get_env("DEFAULT_AUTOMATION_LEVEL", "suggest"),
         settings_store_path=_get_env(
             "SETTINGS_STORE_PATH",
-            os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "data", "settings.json"),
+            str(Path(__file__).resolve().parents[2] / "data" / "settings.json"),
         ),
     )
