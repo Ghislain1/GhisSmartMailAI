@@ -57,3 +57,8 @@ def get_defaults() -> SettingsDefaults:
             str(Path(__file__).resolve().parents[2] / "data" / "settings.json"),
         ),
     )
+
+
+def get_cors_origins() -> list[str]:
+    raw = _get_env("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")
+    return [origin.strip() for origin in raw.split(",") if origin.strip()]

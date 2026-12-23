@@ -1,5 +1,6 @@
 ﻿import { FormEvent, useState } from "react";
 import { getSession, signIn, signOut, type Session } from "./auth";
+import InboxDashboard from "./InboxDashboard";
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(() => getSession());
@@ -77,30 +78,18 @@ export default function App() {
   }
 
   return (
-    <main className="page">
+    <main className="page page-wide">
       <header className="topbar">
         <div>
           <p className="eyebrow">GhisSmartMailAI</p>
-          <h1 className="title">Inbox</h1>
+          <h1 className="title">Mail dashboard</h1>
           <p className="muted">Signed in as {session.email}</p>
         </div>
         <button className="btn" type="button" onClick={onLogout}>
           Log out
         </button>
       </header>
-      <section className="card inbox">
-        <div className="inbox-head">
-          <h2>Inbox dashboard</h2>
-          <span className="badge">0 messages</span>
-        </div>
-        <p className="muted">
-          Your mailbox is connected. Synced emails and AI insights will appear here.
-        </p>
-        <div className="empty">
-          <p className="empty-title">No mail synced yet</p>
-          <p className="muted">Use sync (coming next) to pull messages from Outlook.</p>
-        </div>
-      </section>
+      <InboxDashboard userEmail={session.email} />
     </main>
   );
 }
