@@ -2,6 +2,11 @@
 
 `workflows/ghis-smart-mail-ai.json` is one importable n8n workflow that covers N8N-01 to N8N-06 from `docs/requirements.md`. Node names and notes on the canvas are in German. Every node has a sticky note with its requirement number and a short explanation.
 
+More about the solution, in German:
+
+- [GhisSmartMailAI-Antworten.md](GhisSmartMailAI-Antworten.md) answers N8N-01 to N8N-06 one by one.
+- [GhisSmartMailAI-Praesentation.html](GhisSmartMailAI-Praesentation.html) is an interactive presentation. GitHub shows only its source, so download it and open it in a browser.
+
 | Requirement | Where in the workflow |
 | --- | --- |
 | N8N-01 New-mail triage | Outlook trigger (every 5 minutes), one execution per mail, AI classification, rule-based priority, routing by category |
@@ -30,7 +35,7 @@ The form has no login. Anyone who can reach the address can trigger the digest e
 
 ## Good to know
 
-- **Backend and MCP server are not called.** The backend currently offers only `/health` and `/settings`, and the Outlook MCP server runs over stdio. Classification and scoring therefore run inside n8n, and mail access uses n8n's Outlook node.
+- **Backend and MCP server are not called.** The backend serves sample mails only (`/api/mails`) and does not classify them, and the Outlook MCP server runs over stdio. Classification and scoring therefore run inside n8n, and mail access uses n8n's Outlook node.
 - **Mail content goes to the AI provider** (sender, subject and up to 12,000 characters of text). The data table stores metadata, summary and action items, not the body, and deletes entries after 90 days. n8n's own execution history does contain mail content; its retention is an n8n setting.
 - **Approval links** point to the address of the n8n instance. They only work where that address is reachable.
 - **Duplicates** are prevented by the internet message id, which stays the same when a mail is moved.
