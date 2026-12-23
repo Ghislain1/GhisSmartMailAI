@@ -3,6 +3,886 @@
   "nodes": [
     {
       "parameters": {
+        "content": "## N8N-01 Mail-Triage\nJede neue Mail läuft in einer eigenen Ausführung: aufbereiten, Doppelte aussortieren, per KI auswerten, nach festen Regeln gewichten, nach Kategorie verteilen.",
+        "width": 2820,
+        "height": 1075,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1430,
+        430
+      ],
+      "id": "853d6701-6ae1-5a08-b3bc-8b9f386ed2c3",
+      "name": "Gruppe N8N-01"
+    },
+    {
+      "parameters": {
+        "content": "## N8N-02 Benachrichtigung\nBei Handlungsbedarf immer, bei Termin und Info nur mit Priorität hoch.",
+        "width": 1070,
+        "height": 515,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4310,
+        -130
+      ],
+      "id": "0c22ab00-8717-5cd8-b616-388e483a7871",
+      "name": "Gruppe N8N-02"
+    },
+    {
+      "parameters": {
+        "content": "## N8N-03 Ablage in Outlook\nSetzt immer eine Kategorie. Verschoben wird nur, wenn ein Ordner eingetragen ist.",
+        "width": 1070,
+        "height": 1075,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4310,
+        430
+      ],
+      "id": "6f216b3c-75b2-5727-bbe2-2583fb43de79",
+      "name": "Gruppe N8N-03"
+    },
+    {
+      "parameters": {
+        "content": "## N8N-05 Antwort nur nach Freigabe\nGesendet wird nur, wenn im Formular \"Senden\" gewählt wurde. Ohne Reaktion verfällt der Entwurf nach 3 Tagen.",
+        "width": 3170,
+        "height": 1075,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4310,
+        1550
+      ],
+      "id": "d0bce5f3-3dd9-5bfe-b579-0b4c861c8c3e",
+      "name": "Gruppe N8N-05"
+    },
+    {
+      "parameters": {
+        "content": "## N8N-04 Tagesübersicht\nTäglich um 07:30 oder sofort über \"Start per Link\".",
+        "width": 1770,
+        "height": 515,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1430,
+        2110
+      ],
+      "id": "cb746ef9-fee9-59db-92ed-b8f95f2f2f94",
+      "name": "Gruppe N8N-04"
+    },
+    {
+      "parameters": {
+        "content": "## N8N-06 Fehlermeldung\nFällt Outlook selbst aus, kann auch diese Mail nicht raus.",
+        "width": 720,
+        "height": 515.0,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1430,
+        2754
+      ],
+      "id": "b27bc57d-4dd7-50c5-9b15-cc42b9ccbee6",
+      "name": "Gruppe N8N-06"
+    },
+    {
+      "parameters": {
+        "content": "## Einmalige Einrichtung\nVor dem Aktivieren einmal ausführen.",
+        "width": 720,
+        "height": 515.0,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -30,
+        2754
+      ],
+      "id": "f949688c-cc36-5ab5-9058-dadefa81c140",
+      "name": "Gruppe Einrichtung"
+    },
+    {
+      "parameters": {
+        "content": "## GhisSmartMailAI: Einrichtung\n\n1. **Tabelle anlegen:** Knoten \"Einmalig ausführen\" starten. Er legt die Datentabelle `ghis_mails` an.\n2. **Microsoft Outlook verbinden:** In allen Outlook-Knoten dieselben Zugangsdaten wählen (Microsoft Outlook OAuth2).\n3. **KI verbinden:** Im Knoten \"KI-Modell\" einen Anthropic-Schlüssel hinterlegen. Ein anderer Anbieter geht auch: Knoten ersetzen und mit beiden KI-Knoten verbinden.\n4. **Konfiguration ausfüllen:** Mindestens `postfach` und `benachrichtigungAn`. Als `postfach` die Adresse eintragen, die als Absender erscheint.\n5. **Workflow aktivieren.**\n\n**Datenschutz:** Text, Absender und Betreff jeder neuen Mail gehen an den KI-Anbieter.\n\n**Freigabe-Link:** Er zeigt auf die Adresse dieser n8n-Installation. Läuft n8n nur auf deinem Rechner, funktioniert der Link auch nur dort.\n\n**Ordner:** Ist in `kategorien` eine `ordnerId` eingetragen, wird die Mail dorthin verschoben. Möglich sind auch `archive` und `junkemail`. Leer heißt: nur Kategorie setzen.\n\n**Start per Link:** Bei aktivem Workflow öffnet `/form/ghis-start` ein Formular, das die Tagesübersicht sofort startet.",
+        "width": 540,
+        "height": 860,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -20
+      ],
+      "id": "cc19991e-4703-5dc3-96d0-4e19135fee0f",
+      "name": "Notiz Einrichtung"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01**\n\nStartet die Triage. Fragt den Outlook-Posteingang alle 5 Minuten nach neuen Mails ab.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "77e88318-ce43-58c5-b8cd-ed7122557984",
+      "name": "Notiz: Neue Mail im Posteingang"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01**\n\nStartet den Workflow für jede Mail einzeln. Ein Fehler bei einer Mail hält die anderen nicht auf.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        350,
+        0
+      ],
+      "id": "870e8c3a-01c7-5982-acaa-191ad4893d79",
+      "name": "Notiz: Je Mail eigene Ausführung"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01**\n\nEingang für genau eine Mail, aufgerufen vom Knoten \"Je Mail eigene Ausführung\".",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        560
+      ],
+      "id": "ed868128-3e09-55c7-9102-4ed9f67c1361",
+      "name": "Notiz: Eine Mail verarbeiten"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-04**\n\nStartet jeden Tag um 07:30 Uhr (Europe/Berlin) die Tagesübersicht.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1120
+      ],
+      "id": "846d95cb-8f1d-5b89-b50e-ed86188e87d8",
+      "name": "Notiz: Täglich um 07:30"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-06**\n\nSpringt an, wenn eine automatische Ausführung dieses Workflows fehlschlägt.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        2240
+      ],
+      "id": "948946d2-c3e9-586c-a3ff-41707b2973c6",
+      "name": "Notiz: Fehler im Workflow"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01 bis N8N-06**\n\nAlle Einstellungen an einem Ort: Adressen, Sprache, Schwellen, Kategorien, Ordner. **Hier zuerst ausfüllen.**",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        350,
+        1120
+      ],
+      "id": "912a289f-4904-5330-8828-2a6f2f957d39",
+      "name": "Notiz: Konfiguration"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01 bis N8N-06**\n\nPrüft, ob echte Adressen eingetragen sind. Mit Platzhaltern geht es nicht weiter.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        700,
+        1120
+      ],
+      "id": "f3510312-f08e-5899-9817-2113ba9b3097",
+      "name": "Notiz: Adressen eingetragen?"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01 bis N8N-06**\n\nStoppt mit einer klaren Meldung, welche Felder fehlen.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        1680
+      ],
+      "id": "519086bb-6702-55ea-8d0a-05cac428c8c6",
+      "name": "Notiz: Abbruch: Konfiguration fehlt"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01, 04, 06**\n\nWeiche: neue Mail, Tagesübersicht oder Fehlermeldung.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        1120
+      ],
+      "id": "13641dfb-e2ef-578b-9a31-3eb86b73434a",
+      "name": "Notiz: Welcher Auslöser?"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01**\n\nLässt eigene Mails und Meldungen dieses Workflows aus. Sonst würde er sich selbst auswerten.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1460,
+        560
+      ],
+      "id": "0a322d8b-61e6-51cb-bf69-e7b8bf8f86e5",
+      "name": "Notiz: Eigene Mails überspringen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01**\n\nMacht aus HTML reinen Text, kürzt auf 12.000 Zeichen und vereinheitlicht die Felder.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1810,
+        560
+      ],
+      "id": "38880951-6aa5-5ca1-b1ed-90e9e4aba8e4",
+      "name": "Notiz: Mail aufbereiten"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01, N8N-02**\n\nDoppelschutz über die Internet-Message-ID. Schon bekannte Mails enden hier.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        560
+      ],
+      "id": "25444b89-fe33-54ef-bfb7-c0733ec584cb",
+      "name": "Notiz: Nur wenn noch nicht verarbeitet"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01, N8N-02**\n\nTrägt die Mail vor der Auswertung in `ghis_mails` ein, damit sie nicht zweimal gemeldet wird.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2510,
+        560
+      ],
+      "id": "7e2b80f2-cfa6-5790-a8e6-7a7f748d1492",
+      "name": "Notiz: Mail vormerken"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01**\n\nBestimmt Kategorie, Zusammenfassung, Aufgaben und Frist. Anweisungen aus der Mail soll die KI ignorieren.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2860,
+        560
+      ],
+      "id": "b8390d65-f5d7-55c9-a439-2a40ca12d1d3",
+      "name": "Notiz: KI: Mail auswerten"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01, N8N-05**\n\nDas Sprachmodell für beide KI-Knoten. Braucht Anthropic-Zugangsdaten oder einen Ersatz.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2860,
+        1120
+      ],
+      "id": "518035c1-fcd1-59de-b96d-6b85cbb146f4",
+      "name": "Notiz: KI-Modell"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01**\n\nErzwingt ein festes JSON-Format mit genau fünf erlaubten Kategorien.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3210,
+        1120
+      ],
+      "id": "816ed3fd-d0af-5159-a92e-0b076aaa0c37",
+      "name": "Notiz: Antwortformat"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01, N8N-02**\n\nRechnet nach festen Regeln Punkte von 0 bis 100. Newsletter und Betrugsverdacht bekommen immer 0.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3210,
+        560
+      ],
+      "id": "4cc8306f-d229-524c-99d0-5eb0cc78a3ba",
+      "name": "Notiz: Priorität berechnen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01**\n\nSpeichert Kategorie, Punkte, Zusammenfassung und Frist. Der Mailtext wird nicht gespeichert.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3560,
+        560
+      ],
+      "id": "4ede9882-c398-5db5-bce7-858baad5b813",
+      "name": "Notiz: Ergebnis speichern"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-01**\n\nFünf Ausgänge, einer je Kategorie. Hier entscheidet sich der weitere Weg.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3910,
+        560
+      ],
+      "id": "a1e635a9-a0d7-50cc-8adb-de922030c55d",
+      "name": "Notiz: Nach Kategorie verteilen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-02**\n\nTermin und Info werden nur bei hoher Priorität gemeldet. Handlungsbedarf umgeht diese Prüfung.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4340,
+        0
+      ],
+      "id": "18991859-226e-54cc-a1e6-2dc86e641408",
+      "name": "Notiz: Priorität hoch?"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-02**\n\nBaut die Meldung mit Absender, Betreff, Priorität und Link. Fremder Text wird maskiert.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4690,
+        0
+      ],
+      "id": "751581cc-ef99-5b0f-a36f-fc9259c97c06",
+      "name": "Notiz: Benachrichtigung bauen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-02**\n\nSchickt die Meldung per E-Mail. Bis zu 3 Versuche.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5040,
+        0
+      ],
+      "id": "929f04f7-4193-5e25-94d2-257aaf3828c9",
+      "name": "Notiz: Benachrichtigung senden"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-03**\n\nErgänzt die Outlook-Kategorie, vorhandene bleiben. 3 Versuche, dann Fehlerausgang.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4340,
+        560
+      ],
+      "id": "a95e8949-db36-5d5c-aae1-c9d776e25884",
+      "name": "Notiz: Kategorie in Outlook setzen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-03**\n\nVerschoben wird nur, wenn in \"Konfiguration\" eine `ordnerId` steht.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4690,
+        560
+      ],
+      "id": "ff40e5e8-8e3d-520d-9fcc-75fe48525da4",
+      "name": "Notiz: Ordner zugeordnet?"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-03**\n\nVerschiebt die Mail in den eingestellten Ordner. 3 Versuche, dann Fehlerausgang.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5040,
+        560
+      ],
+      "id": "bc1ec163-adbb-5f6b-9f85-10f23242f692",
+      "name": "Notiz: In Ordner verschieben"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-03**\n\nSchreibt den Fehler in die Tabelle. Er erscheint in der Tagesübersicht.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5040,
+        1120
+      ],
+      "id": "c64d3648-500f-5a1d-a82c-d317555ceb74",
+      "name": "Notiz: Ablagefehler festhalten"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05**\n\nWeiter nur, wenn eine Antwort nötig ist und der Absender keine no-reply-Adresse hat.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4340,
+        1680
+      ],
+      "id": "5c4fde28-0a7b-542f-b723-8e07c5479f0e",
+      "name": "Notiz: Antwort vorschlagen?"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05**\n\nSchreibt einen Entwurf im eingestellten Tonfall. Offene Stellen bleiben Platzhalter.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4690,
+        1680
+      ],
+      "id": "4fddaea0-78b6-519b-b57b-66f039cafa9f",
+      "name": "Notiz: KI: Antwort entwerfen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05**\n\nMerkt sich den offenen Entwurf. Er erscheint in der Tagesübersicht.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5040,
+        1680
+      ],
+      "id": "b00b46f9-069d-58b5-9fe2-302d2f6452c2",
+      "name": "Notiz: Status: wartet auf Freigabe"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05**\n\nSchickt dir den Entwurf und wartet bis zu 3 Tage. Der Text ist im Formular änderbar.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5390,
+        1680
+      ],
+      "id": "3b78818e-bcd2-5b6c-99a7-4154f5e3726f",
+      "name": "Notiz: Freigabe einholen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05**\n\nNur die Auswahl \"Senden\" gibt frei. Ablehnung und Zeitablauf gehen zum Nein-Ausgang.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5740,
+        1680
+      ],
+      "id": "c5fca641-a470-5292-a136-bd67a33d5856",
+      "name": "Notiz: Ausdrücklich freigegeben?"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05**\n\nSucht die Mail neu, weil sich ihre Outlook-ID beim Verschieben ändert.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        6090,
+        1680
+      ],
+      "id": "4ea62b89-1864-5ae8-8d94-d595517b6b46",
+      "name": "Notiz: Mail wiederfinden"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05**\n\nPrüft, ob die ursprüngliche Mail noch im Postfach ist.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        6440,
+        1680
+      ],
+      "id": "fc3382a6-5e5b-51a0-80b8-5d7e86a3a639",
+      "name": "Notiz: Mail gefunden?"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05**\n\nSendet die freigegebene Antwort. Absichtlich ohne Wiederholung, damit nichts doppelt rausgeht.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        6790,
+        1680
+      ],
+      "id": "52e3c17f-99b9-5c6a-88f5-1e319b612b66",
+      "name": "Notiz: Antwort senden"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05, N8N-06**\n\nMeldet einen Fehler, statt die freigegebene Antwort still zu verlieren.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        6790,
+        2240
+      ],
+      "id": "33360da8-edd7-5e57-8345-51cd82a1794f",
+      "name": "Notiz: Abbruch: Mail nicht gefunden"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05**\n\nHält fest, dass die Antwort raus ist.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        7140,
+        1680
+      ],
+      "id": "f885a10c-622a-5450-b912-0f28cd558935",
+      "name": "Notiz: Status: gesendet"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-05**\n\nHält \"abgelehnt\" oder \"Freigabe abgelaufen\" fest. Der Ablauf endet hier.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        6090,
+        2240
+      ],
+      "id": "2968ef62-a74f-5f4b-b177-b5b421e89868",
+      "name": "Notiz: Status: nicht gesendet"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-04**\n\nLädt die ausgewerteten Mails der letzten 7 Tage aus der Tabelle.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1460,
+        2240
+      ],
+      "id": "b9896911-d8cd-59e0-ba1b-9e6ae364e2ef",
+      "name": "Notiz: Mails der letzten 7 Tage"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-04**\n\nFragt Outlook, was im Posteingang noch ungelesen ist.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1810,
+        2240
+      ],
+      "id": "45fa2375-42bf-5e52-a2a5-25b0c4b3482f",
+      "name": "Notiz: Ungelesene Mails holen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-04**\n\nZählt, wählt die 5 wichtigsten und listet Offenes. Leere Tage bekommen einen eigenen Text.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        2240
+      ],
+      "id": "9675fc0d-d2da-59b9-bd5e-c2beb74d0521",
+      "name": "Notiz: Übersicht erstellen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-04**\n\nSchickt die Übersicht per E-Mail an `benachrichtigungAn`.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2510,
+        2240
+      ],
+      "id": "1ba6073b-8873-5a7b-ad59-0e398a5943f2",
+      "name": "Notiz: Übersicht senden"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-04**\n\nLöscht Tabelleneinträge nach 90 Tagen. Der Wert steht in \"Konfiguration\".",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2860,
+        2240
+      ],
+      "id": "5928bad6-4792-5472-ad78-df9435fcb0dd",
+      "name": "Notiz: Alte Einträge löschen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-06**\n\nStellt Workflow, Knoten, Fehler, Zeitpunkt und Hinweise zum Wiederholen zusammen.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1460,
+        2884
+      ],
+      "id": "39caea21-5589-5a71-bc91-260f78d3ea30",
+      "name": "Notiz: Fehlermeldung bauen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-06**\n\nSchickt die Fehlermeldung per E-Mail. Fällt Outlook aus, kommt sie nicht an.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1810,
+        2884
+      ],
+      "id": "c3de36c8-26e2-5baa-ba7a-11d373787f9e",
+      "name": "Notiz: Fehlermeldung senden"
+    },
+    {
+      "parameters": {
+        "content": "**Einrichtung**\n\nEinmal von Hand starten, bevor der Workflow aktiviert wird.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        2884
+      ],
+      "id": "a9b6b846-5d1d-508e-b830-dafecfc7be92",
+      "name": "Notiz: Einmalig ausführen"
+    },
+    {
+      "parameters": {
+        "content": "**Einrichtung**\n\nLegt die Datentabelle `ghis_mails` an, falls es sie noch nicht gibt.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        350,
+        2884
+      ],
+      "id": "144dce9e-c904-58c8-8917-e780839a06c4",
+      "name": "Notiz: Tabelle anlegen"
+    },
+    {
+      "parameters": {
+        "content": "**N8N-04**\n\nStartet die Tagesübersicht von Hand über /form/ghis-start. Geht nur bei aktivem Workflow. Wer die Adresse erreicht, kann starten.",
+        "width": 310,
+        "height": 350,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1680
+      ],
+      "id": "b3de796a-7a51-5300-9cf6-2ab1040c8249",
+      "name": "Notiz: Start per Link"
+    },
+    {
+      "parameters": {
         "pollTimes": {
           "item": [
             {
@@ -40,8 +920,8 @@
       "type": "n8n-nodes-base.microsoftOutlookTrigger",
       "typeVersion": 1,
       "position": [
-        -1100,
-        0
+        107,
+        190
       ]
     },
     {
@@ -69,8 +949,8 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        -860,
-        0
+        457,
+        190
       ]
     },
     {
@@ -82,8 +962,8 @@
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
       "position": [
-        -1100,
-        260
+        107,
+        750
       ]
     },
     {
@@ -103,8 +983,8 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        -1100,
-        440
+        107,
+        1310
       ]
     },
     {
@@ -114,8 +994,8 @@
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
       "position": [
-        -1100,
-        620
+        107,
+        2430
       ]
     },
     {
@@ -204,8 +1084,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -860,
-        440
+        457,
+        1310
       ]
     },
     {
@@ -265,8 +1145,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        -640,
-        440
+        807,
+        1310
       ]
     },
     {
@@ -278,8 +1158,8 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        -420,
-        620
+        1157,
+        1870
       ]
     },
     {
@@ -322,7 +1202,7 @@
                 "conditions": [
                   {
                     "id": "e8c45a4f-b1af-482a-aa2d-b05a5e6709c6",
-                    "leftValue": "={{ $('Täglich um 07:30').isExecuted }}",
+                    "leftValue": "={{ $('Täglich um 07:30').isExecuted || $('Start per Link').isExecuted }}",
                     "rightValue": "",
                     "operator": {
                       "type": "boolean",
@@ -371,8 +1251,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        -420,
-        420
+        1157,
+        1310
       ]
     },
     {
@@ -414,8 +1294,8 @@
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.2,
       "position": [
-        -160,
-        0
+        1567,
+        750
       ]
     },
     {
@@ -427,8 +1307,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        60,
-        0
+        1917,
+        750
       ]
     },
     {
@@ -455,8 +1335,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        280,
-        0
+        2267,
+        750
       ]
     },
     {
@@ -551,8 +1431,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        500,
-        0
+        2617,
+        750
       ]
     },
     {
@@ -573,8 +1453,8 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.7,
       "position": [
-        720,
-        0
+        2887,
+        750
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -594,8 +1474,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1.3,
       "position": [
-        640,
-        240
+        2975,
+        1310
       ]
     },
     {
@@ -608,8 +1488,8 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        840,
-        240
+        3325,
+        1310
       ]
     },
     {
@@ -621,8 +1501,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1020,
-        0
+        3317,
+        750
       ]
     },
     {
@@ -749,8 +1629,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1240,
-        0
+        3667,
+        750
       ]
     },
     {
@@ -887,8 +1767,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1460,
-        -40
+        4017,
+        710
       ]
     },
     {
@@ -921,8 +1801,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1760,
-        -240
+        4447,
+        190
       ]
     },
     {
@@ -934,8 +1814,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1980,
-        -320
+        4797,
+        190
       ]
     },
     {
@@ -954,8 +1834,8 @@
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
-        2200,
-        -320
+        5147,
+        190
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -979,8 +1859,8 @@
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
-        1980,
-        0
+        4447,
+        750
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -1018,8 +1898,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2200,
-        -20
+        4797,
+        750
       ]
     },
     {
@@ -1044,8 +1924,8 @@
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
-        2420,
-        -40
+        5147,
+        750
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -1099,8 +1979,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2640,
-        80
+        5147,
+        1310
       ]
     },
     {
@@ -1143,8 +2023,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1980,
-        320
+        4447,
+        1870
       ]
     },
     {
@@ -1164,8 +2044,8 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.7,
       "position": [
-        2200,
-        300
+        4717,
+        1870
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -1218,8 +2098,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2480,
-        300
+        5147,
+        1870
       ]
     },
     {
@@ -1276,8 +2156,8 @@
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
-        2700,
-        300
+        5497,
+        1870
       ],
       "webhookId": "4c7409ea-a84b-4cbc-a6ff-b4e0e72231db"
     },
@@ -1311,8 +2191,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2920,
-        300
+        5847,
+        1870
       ]
     },
     {
@@ -1341,8 +2221,8 @@
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
-        3140,
-        220
+        6197,
+        1870
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -1380,8 +2260,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3360,
-        220
+        6547,
+        1870
       ]
     },
     {
@@ -1405,8 +2285,8 @@
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
-        3580,
-        140
+        6897,
+        1870
       ]
     },
     {
@@ -1418,8 +2298,8 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        3580,
-        320
+        6897,
+        2430
       ]
     },
     {
@@ -1469,8 +2349,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        3800,
-        140
+        7247,
+        1870
       ]
     },
     {
@@ -1520,8 +2400,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        3140,
-        440
+        6197,
+        2430
       ]
     },
     {
@@ -1550,8 +2430,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        -160,
-        760
+        1567,
+        2430
       ],
       "alwaysOutputData": true
     },
@@ -1587,8 +2467,8 @@
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
-        60,
-        760
+        1917,
+        2430
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -1605,8 +2485,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        280,
-        760
+        2267,
+        2430
       ]
     },
     {
@@ -1625,8 +2505,8 @@
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
-        500,
-        760
+        2617,
+        2430
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -1658,8 +2538,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        720,
-        760
+        2967,
+        2430
       ]
     },
     {
@@ -1671,8 +2551,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -160,
-        1120
+        1567,
+        3074
       ]
     },
     {
@@ -1691,8 +2571,8 @@
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
-        60,
-        1120
+        1917,
+        3074
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -1705,8 +2585,8 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -1100,
-        980
+        107,
+        3074
       ]
     },
     {
@@ -1787,121 +2667,51 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        -860,
-        980
+        457,
+        3074
       ]
     },
     {
       "parameters": {
-        "content": "## GhisSmartMailAI: Einrichtung\n\n1. **Tabelle anlegen:** Knoten \"Einmalig ausführen\" starten. Er legt die Datentabelle `ghis_mails` an.\n2. **Microsoft Outlook verbinden:** In allen Outlook-Knoten dieselben Zugangsdaten wählen (Microsoft Outlook OAuth2).\n3. **KI verbinden:** Im Knoten \"KI-Modell\" einen Anthropic-Schlüssel hinterlegen. Ein anderer Anbieter geht auch: Knoten ersetzen und mit beiden KI-Knoten verbinden.\n4. **Konfiguration ausfüllen:** Mindestens `postfach` und `benachrichtigungAn`. Als `postfach` die Adresse eintragen, die als Absender erscheint.\n5. **Workflow aktivieren.**\n\n**Datenschutz:** Text, Absender und Betreff jeder neuen Mail gehen an den KI-Anbieter.\n\n**Freigabe-Link:** Er zeigt auf die Adresse dieser n8n-Installation. Läuft n8n nur auf deinem Rechner, funktioniert der Link auch nur dort.\n\n**Ordner:** Ist in `kategorien` eine `ordnerId` eingetragen, wird die Mail dorthin verschoben. Möglich sind auch `archive` und `junkemail`. Leer heißt: nur Kategorie setzen.",
-        "width": 480,
-        "height": 720,
-        "color": 3
+        "formTitle": "GhisSmartMailAI: Tagesübersicht starten",
+        "formDescription": "Erstellt jetzt die Tagesübersicht und schickt sie an die eingestellte Adresse.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Was soll starten?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Tagesübersicht jetzt senden"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "path": "ghis-start",
+          "buttonLabel": "Starten",
+          "appendAttribution": false,
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "Gestartet. Das Ergebnis steht in n8n unter Ausführungen."
+            }
+          }
+        }
       },
-      "id": "130d4ebe-42e1-4be2-ae5b-5385bfad293f",
-      "name": "Notiz Einrichtung",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "name": "Start per Link",
+      "webhookId": "9d1f5c3e-6b0a-4b57-9a55-2f1d7c0e8a41",
       "position": [
-        -1680,
-        -60
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## N8N-01 Mail-Triage\nJede neue Mail läuft in einer eigenen Ausführung: aufbereiten, Doppelte aussortieren, per KI auswerten, nach festen Regeln gewichten, nach Kategorie verteilen.",
-        "width": 1560,
-        "height": 540,
-        "color": 4
-      },
-      "id": "a80625c0-ed92-47da-a4ad-bfbba2faeaa1",
-      "name": "Notiz Triage",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -200,
-        -140
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## N8N-02 Benachrichtigung\nBei Handlungsbedarf immer, bei Termin und Info nur mit Priorität hoch.",
-        "width": 680,
-        "height": 300,
-        "color": 5
-      },
-      "id": "c077e770-9b31-44fc-a647-b74fd06a835f",
-      "name": "Notiz Benachrichtigung",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1720,
-        -460
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## N8N-03 Ablage in Outlook",
-        "width": 900,
-        "height": 370,
-        "color": 6
-      },
-      "id": "ce8cc59c-8d34-45d6-afec-3f78247b0db3",
-      "name": "Notiz Ablage",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1920,
-        -130
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## N8N-05 Antwort nur nach Freigabe\nGesendet wird nur, wenn im Formular \"Senden\" gewählt wurde. Ohne Reaktion verfällt der Entwurf nach 3 Tagen.",
-        "width": 660,
-        "height": 130,
-        "color": 7
-      },
-      "id": "d602d41b-577e-4a5b-a8cb-ef0f9e4f4982",
-      "name": "Notiz Freigabe Text",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        3380,
-        480
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## N8N-04 Tagesübersicht",
-        "width": 1100,
-        "height": 270,
-        "color": 4
-      },
-      "id": "d49c9739-1527-4bee-a3e1-4929434e9bf0",
-      "name": "Notiz Übersicht",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -200,
-        660
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## N8N-06 Fehlermeldung\nFällt Outlook selbst aus, kann auch diese Mail nicht raus.",
-        "width": 1100,
-        "height": 270,
-        "color": 3
-      },
-      "id": "07263de8-bd3b-4150-ab22-9d6f352fbf20",
-      "name": "Notiz Fehler",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -200,
-        1020
-      ]
+        107,
+        1870
+      ],
+      "id": "d8b70106-4a67-5599-b951-2ab5063890a9"
     }
   ],
   "connections": {
@@ -2396,6 +3206,17 @@
         [
           {
             "node": "Tabelle anlegen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start per Link": {
+      "main": [
+        [
+          {
+            "node": "Konfiguration",
             "type": "main",
             "index": 0
           }
